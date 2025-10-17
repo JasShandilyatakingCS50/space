@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Explorer - Journey to the Red Planet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+  const items = 
+  [
+  { "acronym": "SOL", "expanded": "Martian Solar Day" },
+  { "acronym": "sol_keys", "expanded": "Array of Sols with Valid Data" },
+  { "acronym": "validity_checks", "expanded": "Validity Checks for Sensor Data by Sol" },
+  { "acronym": "AT", "expanded": "Atmospheric Temperature" },
+  { "acronym": "HWS", "expanded": "Horizontal Wind Speed" },
+  { "acronym": "PRE", "expanded": "Atmospheric Pressure" },
+  { "acronym": "WD", "expanded": "Wind Direction" },
+  { "acronym": "Season", "expanded": "Martian Season (Winter, Spring, Summer, or Fall)" },
+  { "acronym": "First_UTC", "expanded": "First Timestamp of Any Sensor Data (UTC)" },
+  { "acronym": "Last_UTC", "expanded": "Last Timestamp of Any Sensor Data (UTC)" },
+  { "acronym": "av", "expanded": "Average of Samples over the Sol" },
+  { "acronym": "ct", "expanded": "Total Number of Recorded Samples" },
+  { "acronym": "mn", "expanded": "Minimum Sample Value over the Sol" },
+  { "acronym": "mx", "expanded": "Maximum Sample Value over the Sol" },
+  { "acronym": "compass_pt_no", "expanded": "Compass Point Number (1–16 for 16-Wind Compass Rose)" },
+  { "acronym": "most_common", "expanded": "Most Common Wind Direction Data Object" },
+  { "acronym": "compass_degrees", "expanded": "Compass Direction in Degrees (Wind Origin ±11.25°)" },
+  { "acronym": "compass_point", "expanded": "Compass Point Name (e.g., N, ESE, SSW)" },
+  { "acronym": "compass_right", "expanded": "Positive-East Horizontal Component of Unit Wind Vector" },
+  { "acronym": "compass_up", "expanded": "Positive-North Vertical Component of Unit Wind Vector" },
+  { "acronym": "sol_hours_required", "expanded": "Number of Hours with Data Required for Valid Sol (Typically 18)" },
+  { "acronym": "sols_checked", "expanded": "Array of Sols Checked for Validity" },
+  { "acronym": "sol_hours_with_data", "expanded": "Array of Hours Containing at Least One Recorded Datum (0–23)" },
+  { "acronym": "valid", "expanded": "Boolean Indicator if Sensor Data Meet Validity Threshold" }
+]
+
+  function render(list) {
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    for (const it of list) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      // Top row: acronym chip
+      const chip = document.createElement('span');
+      chip.className = 'kicker';
+      chip.textContent = it.acronym;
+      // Middle: expanded
+      const big = document.createElement('div');
+      big.className = 'big';
+      big.textContent = it.expanded;
+      // Note
+      const note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = it.note || '';
+      btn.appendChild(chip);
+      btn.appendChild(big);
+      btn.appendChild(note);
+      btn.addEventListener('click', () => navigator.clipboard.writeText(it.expanded));
+      card.appendChild(btn);
+      grid.appendChild(card);
+    }
+    document.getElementById('count').textContent = list.length;
+  }
+  function setup() {
+    const input = document.getElementById('q');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      const filtered = items.filter(it => 
+        it.acronym.toLowerCase().includes(q) || 
+        it.expanded.toLowerCase().includes(q) ||
+        (it.note && it.note.toLowerCase().includes(q))
+      );
+      render(filtered);
+    });
+    render(items);
+  }
+  window.addEventListener('DOMContentLoaded', setup);
+</script>
+    <style>
+#windRose {
+  width: 90%;
+  max-width: 700px;
+  height: 700px;
+  margin: 0 auto;          /* Centers horizontally */
+  display: block;          /* Ensures auto margins work */
+}
+
+  </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <span class="logo-icon">🔴</span>
+            <span class="logo-text">MARS EXPLORER</span>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li>  <a href="output.json" style="font-size: large;">Download DATA for search</a>
+</li>
+
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="stars"></div>
+            <div class="stars2"></div>
+            <div class="stars3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">EXPLORE</span>
+                <span class="title-line title-highlight">MARS</span>
+            </h1>
+            <p class="hero-subtitle">Journey to the Red Planet</p>
+            <button class="cta-button">Begin Exploration</button>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll to explore</p>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The Red Planet</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-card" data-aos="fade-up">
+                    <div class="card-icon">🌍</div>
+                    <h3>Fourth Planet</h3>
+                    <p>Mars is the fourth planet from the Sun and the second-smallest planet in our Solar System.</p>
+                </div>
+                <div class="about-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-icon">❄️</div>
+                    <h3>Cold Desert</h3>
+                    <p>With an average temperature of -63°C, Mars is a cold desert world with polar ice caps.</p>
+                </div>
+                <div class="about-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-icon">⏱️</div>
+                    <h3>24.6 Hours</h3>
+                    <p>A day on Mars, called a "sol," is slightly longer than an Earth day at 24 hours and 37 minutes.</p>
+                </div>
+                <div class="about-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-icon">🔴</div>
+                    <h3>Iron Oxide</h3>
+                    <p>Mars appears red because of iron oxide (rust) in its soil, giving it the nickname "Red Planet."</p>
+                </div>
+        
+            </div>
+        </div>
+    </section>
+    <style>  p.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .search {
+    position: relative;
+    flex: 1 1 320px;
+  }
+  .search input {
+    width: 100%;
+    padding: 14px 16px 14px 42px;
+    border-radius: 14px;
+    border: 1px solid #1a264d;
+    background: #0a1230;
+    color: var(--text);
+    outline: none;
+    transition: border .2s ease;
+    box-shadow: inset 0 0 0 1px rgba(26,60,255,.08);
+  }
+  .search input::placeholder { color: #8090c2; }
+  .search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .7;
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid var(--chip-border);
+    background: linear-gradient(180deg, #0b1631, #0a142b);
+    color: #c7d4ff;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: .3px;
+  }
+  main {
+    max-width: 1200px;
+    margin: 24px auto 64px;
+    padding: 0 24px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: linear-gradient(180deg, #0b1226, #070c1a);
+    border: 1px solid #142044;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .btn {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    border: 1px solid #1a2a54;
+    background: radial-gradient(400px 140px at 0% 0%, rgba(26,60,255,.18), transparent 60%),
+                linear-gradient(180deg, #0b1430, #0a122a);
+    padding: 16px;
+    border-radius: 14px;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .2s ease, border-color .2s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26,60,255,.18);
+    border-color: #2b47ff;
+  }
+  .kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #7ea0ff;
+    background: rgba(26,60,255,.1);
+    border: 1px solid rgba(26,60,255,.25);
+    padding: 4px 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .big {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .2px;
+  }
+  .note {
+    font-size: 13px;
+    color: #a6b6e6;
+  }</style>
+  <h1 style="  margin: 0 auto;">Mars Wind Rose – Sols 675–681</h1>
+  <div id="windRose"></div>
+    <script src="winds.js"></script>
+     <h1>InSight Weather API — Acronyms & Terms</h1>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4z" stroke="#9fb3ff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input id="q" type="text" placeholder="Search by acronym, term, or note…">
+      </div>
+      <div class="chips">
+        <span class="chip"><span id="count" class="count">0</span> items</span>
+        <span class="chip">Click to copy</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="grid" class="grid"></div>
+  </main>
+  <a href="output.json" style="font-size: large;">Download DATA for search</a>
+</body>
+
+
+</html>
